@@ -45,9 +45,12 @@ class DenseRetriever:
 
     MODEL_NAME = "BAAI/bge-small-en-v1.5"
 
-    def __init__(self, chunks: list[dict], ticker: str | None = None):
+    def __init__(self, chunks: list[dict], ticker: str | None = None, contextual: bool = False):
         self.chunks = chunks
-        self.cache = DATA_DIR / ticker.upper() / "embeddings.npy" if ticker else None
+        self.ticker = ticker
+        self.contextual = contextual
+        cache_name = "embeddings_contextual.npy" if contextual else "embeddings.npy"
+        self.cache = DATA_DIR / ticker.upper() / cache_name if ticker else None
         self._model = None
         if self.cache and self.cache.exists():
             self.vectors = np.load(self.cache)
@@ -111,12 +114,20 @@ class DenseRetriever:
 
 
 def reciprocal_rank_fusion(result_lists: list[list[dict]], k: int = 5, c: int = 60) -> list[dict]:
-    """STRETCH (Week 2): combine BM25 and dense results into one ranking.
+    scores = {}
+    chunks_by_id = {}
 
-    For every chunk, score = sum over lists of 1 / (c + rank), where rank starts at 1.
-    Chunks that rank well in both lists end up on top. Return the top k chunk dicts.
-    """
-    raise NotImplementedError("Stretch goal: implement reciprocal_rank_fusion")
+    for results in result_lists:
+        for rank, chunk in enumerate(results, start=1):
+            chunk_id = chunk["id"]
+            scores[chunk_id] = scores.get(chunk_id, 0) + 1 / (c + rank)
+            chunks_by_id[chunk_id] = chunk
+
+    top_ids = sorted(scores, key=scores.get, reverse=True)[:k]
+    return [
+        {**chunks_by_id[chunk_id], "score": scores[chunk_id]}
+        for chunk_id in top_ids
+    ]
 
 
 def get_retriever(ticker: str, kind: str = "bm25"):
