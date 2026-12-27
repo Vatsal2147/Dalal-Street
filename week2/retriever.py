@@ -81,13 +81,19 @@ class DenseRetriever:
 
     def embed(self, texts: list[str]) -> np.ndarray:
         """TODO (Week 2): return a numpy array of shape (len(texts), dim).
-
+        
         Steps:
           1. self.model.embed(texts) gives you a generator of vectors. Turn it into a 2D np.array.
           2. Normalise every row to length 1 (divide by its L2 norm), so that a plain
              dot product = cosine similarity. Watch out for dividing by zero.
         """
-        raise NotImplementedError("Finish DenseRetriever.embed in week2/retriever.py")
+        
+        vectors = np.array(list(self.model.embed(texts)))
+        lengths = np.linalg.norm(vectors, axis= 1, keepdims = True)
+        lengths[lengths==0] = 1
+        return vectors/lengths
+    
+        
 
     def search(self, query: str, k: int = 5) -> list[dict]:
         """TODO (Week 2): embed the query, score every chunk, return the top k.
@@ -96,7 +102,12 @@ class DenseRetriever:
         with an extra "score" key, best first.
         Hint: self.vectors @ query_vector gives one score per chunk.
         """
-        raise NotImplementedError("Finish DenseRetriever.search in week2/retriever.py")
+        query_vector = self.embed([query])[0]
+        scores = self.vectors @ query_vector
+        top = np.argsort(scores)[::-1][:k]
+        return [{**self.chunks[i], "score":float(scores[i])} for i in top]
+    
+        
 
 
 def reciprocal_rank_fusion(result_lists: list[list[dict]], k: int = 5, c: int = 60) -> list[dict]:
