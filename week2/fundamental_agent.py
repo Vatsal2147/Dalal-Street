@@ -55,8 +55,8 @@ def make_tools(kind: str = "bm25"):
         'operating margin', 'attrition', 'key risks', 'order book', 'outlook'.
         ticker is the short name used when the report was ingested, e.g. 'TCS'."""
         t = ticker.upper().replace(".NS", "")
-        if t not in retrievers:
-            retrievers[t] = get_retriever(t, kind)
+        index_ticker = "VBLALLTABLES" if t == "VBL" else t
+        retrievers[t] = get_retriever(index_ticker, kind)
         hits = retrievers[t].search(query, k=4)
         # cut each passage so 4 of them stay small (free-tier token limits)
         return [{"page": h["page"], "text": h["text"][:900]} for h in hits]
@@ -125,7 +125,7 @@ if __name__ == "__main__":
 
     out_dir = REPO_ROOT / "week2" / "outputs"
     out_dir.mkdir(exist_ok=True)
-    out = out_dir / f"{args.ticker.upper()}_{args.retriever}.json"
+    out = out_dir / f"{args.ticker.upper()}2_{args.retriever}.json"
     out.write_text(json.dumps({"report": report.model_dump(), "citation_problems": problems,
                                "searches": [s["args"] for s in trace]}, indent=2), encoding="utf-8")
     print(f"Saved to {out.relative_to(REPO_ROOT)}")

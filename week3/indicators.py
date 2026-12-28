@@ -37,6 +37,27 @@ def rsi(close: pd.Series, period: int = 14) -> pd.Series:
       6. When avg_loss is 0 (price only went up), RSI must be 100, not NaN or an error.
     Return a Series with the same index as `close`.
     """
+    
+    change = close.diff()
+    
+    gain = change.clip(lower =0)
+    loss = -change.clip(high = 0)
+    
+    avg_gain = gain.ewm(alpha=1 / period, min_periods=period, adjust=False).mean()
+    avg_loss = loss.ewm(alpha=1 / period, min_periods=period, adjust=False).mean()
+    
+    rs = avg_gain/avg_loss
+
+    RSI = 100 - (100/(1+rs))
+    
+    if rs == 0:
+        return 100
+    else:
+        return RSI
+    
+    
+    
+    
     raise NotImplementedError("Finish rsi in week3/indicators.py")
 
 

@@ -4,44 +4,56 @@ from pathlib import Path
 import pdfplumber
 
 source = Path("data/VBL600/chunks.jsonl")
-output_dir = Path("data/VBLTABLE")
+output_dir = Path("data/VBLALLTABLES")
 output_dir.mkdir(parents=True, exist_ok=True)
 
-chunks = [json.loads(line) for line in source.open(encoding="utf-8")]
+def clean(value):
+    return " ".join((value or "").split())
 
-# These are the two consolidated-statement PDF pages we want to inspect.
-pages = {
-    248: "Consolidated Balance Sheet",
-    249: "Consolidated Statement of Profit and Loss",
-}
+chunks = [json.loads(line) for line in source.open(encoding="utf-8")]
+original_count = len(chunks)
+table_count = 0
 
 with pdfplumber.open("data/VBL_AR.pdf") as pdf:
-    for page_number, section in pages.items():
-        tables = pdf.pages[page_number - 1].extract_tables()
-
-        for table_number, table in enumerate(tables):
-            if not table:
+    for page_number, page in enumerate(pdf.pages, start=1):
+        for table_number, table in enumerate(page.extract_tables()):
+            if len(table) < 2:
                 continue
 
-            for row_number, row in enumerate(table[1:], start=1):
-                cells = [" ".join((cell or "").split()) for cell in row]
+            # Treat the first row as column headings.
+            headers = [clean(cell) for cell in table[0]]
 
-                # On these pages: label, note number, 2025 value, 2024 value.
-                if len(cells) < 4 or not cells[0] or not cells[2]:
+            for row_number, row in enumerate(table[1:], start=1):
+                cells = [clean(cell) for cell in row]
+
+                if sum(bool(cell) for cell in cells) < 2:
                     continue
+
+                fields = []
+                for column, value in enumerate(cells):
+                    if not value:
+                        continue
+                    heading = (
+                        headers[column]
+                        if column < len(headers) and headers[column]
+                        else f"Column {column + 1}"
+                    )
+                    fields.append(f"{heading}: {value}")
 
                 chunks.append({
                     "id": f"table_p{page_number}_t{table_number}_r{row_number}",
                     "page": page_number,
                     "text": (
-                        f"VBL annual report 2025. {section}. "
-                        f"{cells[0]}. 31 December 2025: {cells[2]} million rupees. "
-                        f"31 December 2024: {cells[3]} million rupees."
+                        f"VBL annual report 2025. PDF page {page_number}. "
+                        + "; ".join(fields)
                     ),
                 })
+                table_count += 1
 
 with (output_dir / "chunks.jsonl").open("w", encoding="utf-8") as file:
     for chunk in chunks:
         file.write(json.dumps(chunk, ensure_ascii=False) + "\n")
 
-print(f"Saved {len(chunks)} chunks to {output_dir / 'chunks.jsonl'}")
+print(f"Original chunks: {original_count}")
+print(f"Table-row chunks added: {table_count}")
+print(f"Total chunks: {len(chunks)}")
