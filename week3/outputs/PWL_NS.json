@@ -1,0 +1,26 @@
+{
+  "technical": {
+    "ticker": "PWL.NS",
+    "trend": "uptrend",
+    "momentum": "neutral",
+    "signal": "neutral",
+    "key_numbers": [
+      "Last close 140.44 > SMA-50 135.33 (above)",
+      "Last close 140.44 > SMA-200 120.96 (above)",
+      "Golden cross true (50\u2011day SMA above 200\u2011day SMA)",
+      "RSI(14) = 50.19 (neutral)",
+      "MACD 2.362 < MACD signal 2.82 (below)",
+      "Relative strength -1.80% (underperformed NIFTY over 3\u202fmonths)"
+    ],
+    "reasoning": "The price is above both the 50\u2011day and 200\u2011day moving averages and a golden\u2011cross is present, indicating an uptrend. However, RSI is mid\u2011range and MACD is below its signal line, showing mixed/neutral short\u2011term momentum, and the stock under\u2011performed the NIFTY over the last three months."
+  },
+  "sentiment": {
+    "company": "Physics Wallah",
+    "scored_headlines": [],
+    "overall_score": 0.0,
+    "signal": "neutral",
+    "main_themes": [],
+    "reasoning": "The headlines over the past 7 days are primarily promotional content (course offers, exam tips, success stories) from Physics Wallah's own platform and do not discuss financial performance, strategic developments, regulatory matters, or any other factor that would materially affect the stock. Fewer than three relevant news items are present, so the signal defaults to neutral."
+  },
+  "sentiment_problems": []
+}

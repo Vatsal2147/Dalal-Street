@@ -1,0 +1,94 @@
+{
+  "technical": {
+    "ticker": "TCS.NS",
+    "trend": "uptrend",
+    "momentum": "weak",
+    "signal": "neutral",
+    "key_numbers": [
+      "last_close = 2492.4",
+      "sma_50 = 2508.77",
+      "sma_200 = 2326.39",
+      "above_sma_50 = false",
+      "above_sma_200 = true",
+      "golden_cross = true",
+      "rsi_14 = 46.1",
+      "macd = 2.317",
+      "macd_signal = 23.801",
+      "macd_above_signal = false",
+      "relative_strength = 9.5459"
+    ],
+    "reasoning": "The price is below the 50\u2011day SMA but above the 200\u2011day SMA, and a golden cross is present, indicating a medium\u2011term uptrend. However, RSI is neutral (46.1) and MACD is well below its signal line, showing weak short\u2011term momentum, reinforced by low volume (0.39\u00d7 20\u2011day average). The stock outperformed NIFTY over the last three months (+9.55% relative strength)."
+  },
+  "sentiment": {
+    "company": "Tata Consultancy Services",
+    "scored_headlines": [
+      {
+        "title": "TCS and Infosys among 5 stocks with highest dividend yield. Check these income generators",
+        "score": 1,
+        "why": "Highlights high dividend yield, attractive to income investors"
+      },
+      {
+        "title": "Tata Consultancy Services Leads Indian Brands at Rs 1.36 Lakh Crore",
+        "score": 1,
+        "why": "Emphasises market\u2011cap leadership, positive perception of size/value"
+      },
+      {
+        "title": "IIEST, Shibpur partners with TCS to launch state-of-the-art centre of excellence in AI",
+        "score": 1,
+        "why": "New AI partnership signals future growth opportunities"
+      },
+      {
+        "title": "TCS, Infosys see sharp decline in H-1B visa registrations for FY27",
+        "score": -1,
+        "why": "Drop in US visa registrations could curb overseas project pipeline"
+      },
+      {
+        "title": "Amazon Tops FY26 H-1B Approvals as Google, Infosys and TCS See Sharp Gains",
+        "score": 1,
+        "why": "Shows rise in H-1B approvals for TCS, short\u2011term hiring advantage"
+      },
+      {
+        "title": "Infosys, TCS see US H-1B approvals rise, but registrations plunge after $100,000 fee",
+        "score": -1,
+        "why": "Mixed impact: approvals up but registrations down creates uncertainty"
+      },
+      {
+        "title": "Infosys, TCS H-1B Visa Registrations Plunge Over 90% After US Imposes $100,000 Fee, Despite Sharp Rise In FY26",
+        "score": -1,
+        "why": "Large drop in visa registrations signals negative outlook for US business"
+      },
+      {
+        "title": "TCS, Infosys See Up to 90% Drop in H-1B Registrations Amid US Visa Curbs",
+        "score": -1,
+        "why": "Reinforces negative impact of visa curbs on future contracts"
+      },
+      {
+        "title": "Tata Sons governance row: Bombay HC to hear Tata Trusts' applications on Jan 11",
+        "score": -1,
+        "why": "Group\u2011level governance dispute could spill over to TCS perception"
+      },
+      {
+        "title": "TCS a Leader in Oracle Cloud Application Services: Everest Group",
+        "score": 2,
+        "why": "Analyst accolade for a high\u2011margin service line, strong upside"
+      },
+      {
+        "title": "TCS recognized in Gartner\u00ae Hype Cycle\u2122 for AI in Manufacturing, 2026",
+        "score": 1,
+        "why": "Recognition in AI manufacturing indicates growth potential"
+      }
+    ],
+    "overall_score": 0.2,
+    "signal": "bullish",
+    "main_themes": [
+      "Dividend & earnings attractiveness",
+      "AI & cloud service recognitions",
+      "US H-1B visa constraints",
+      "Tata-group governance dispute"
+    ],
+    "reasoning": "Analyst accolades for Oracle Cloud and AI manufacturing, plus a strong dividend\u2011yield ranking, give TCS modest upside. However, a sharp drop in H\u20111B visa registrations and a high\u2011profile Tata\u2011group governance row create headwinds, keeping the net sentiment only mildly positive."
+  },
+  "sentiment_problems": [
+    "Headline not found in tool output (invented?): 'TCS, Infosys See Up to 90% Drop in H-1B Registrations Amid US Visa Cur'"
+  ]
+}

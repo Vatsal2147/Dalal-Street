@@ -1,0 +1,95 @@
+{
+  "technical": {
+    "ticker": "IDFCFIRSTB.NS",
+    "trend": "uptrend",
+    "momentum": "weak",
+    "signal": "neutral",
+    "key_numbers": [
+      "last_close = 80.97",
+      "sma_50 = 80.54",
+      "sma_200 = 77.07",
+      "rsi_14 = 45.44",
+      "macd = -0.524",
+      "macd_signal = -0.001",
+      "relative_strength = -10.94%"
+    ],
+    "reasoning": "The price sits above both the 50\u2011day and 200\u2011day SMAs, giving a golden\u2011cross uptrend, but the MACD (-0.524) is below its signal line (-0.001) and RSI is neutral at 45.44, indicating weak short\u2011term momentum. Over the past three months the stock returned only +0.52% versus NIFTY's +11.46%, a relative\u2011strength deficit of about -10.94%, showing clear under\u2011performance."
+  },
+  "sentiment": {
+    "company": "IDFC First Bank",
+    "scored_headlines": [
+      {
+        "title": "IDFC First Bank Sees Sharp Open Interest Surge Amid Mixed Market Signals",
+        "score": 1,
+        "why": "Higher open interest signals buying interest, modestly positive for the stock"
+      },
+      {
+        "title": "IDFC FIRST Bank, ICICI Bank, and HDFC Bank: Which bank offers gold loan at lowest interest rate? Check details",
+        "score": 0,
+        "why": "Product comparison only, no direct impact on earnings"
+      },
+      {
+        "title": "ED Attaches 184 Crore In Haryana\u2019s IDFC FIRST Bank Fraud Case",
+        "score": -2,
+        "why": "Regulatory fraud allegation likely to hurt reputation and share price"
+      },
+      {
+        "title": "idfc first bank share price fall after fraud",
+        "score": -2,
+        "why": "Immediate market reaction to fraud news, negative for the stock"
+      },
+      {
+        "title": "IDFC FIRST Shareholders Approve \u20b97,500 Crore Fundraise",
+        "score": 1,
+        "why": "Approval of large capital raise improves balance\u2011sheet strength"
+      },
+      {
+        "title": "IDFC FIRST Bank approves preferential issue with 96.85% vote",
+        "score": 1,
+        "why": "Strong shareholder support for fundraise, positive signal"
+      },
+      {
+        "title": "IDFC First Bank upgrades FY27 NIM to 5.8%, cuts credit cost guidance",
+        "score": 2,
+        "why": "Higher NIM and lower credit cost guidance boost profitability outlook"
+      },
+      {
+        "title": "IDFC First Bank Q4 FY26: Net Profit \u20b9319 Cr, Normalized PAT \u20b9746 Cr",
+        "score": 1,
+        "why": "Quarterly profit beat supports bullish view"
+      },
+      {
+        "title": "IDFC FIRST Bank Preferential Issue EGM Vote Result",
+        "score": 1,
+        "why": "Confirms successful fundraise, positive for capital base"
+      },
+      {
+        "title": "IDFC FIRST Bank\u2019s \u20b97,500 Cr Raise Gets Shareholder Nod",
+        "score": 1,
+        "why": "Reiterates approval of large fundraise, supportive for stock"
+      },
+      {
+        "title": "Cyril Amarchand Mangaldas advises Platinum Invictus B 2025 RSC Ltd. in its proposed further investment in IDFC FIRST Bank Ltd.",
+        "score": 1,
+        "why": "Institutional investor interest signals confidence"
+      },
+      {
+        "title": "Best 10 bank stocks to buy: SBI, ICICI Bank, IDFC First Bank to Yes Bank \u2014 experts see up to 20% gain in 2027",
+        "score": 2,
+        "why": "Analyst recommendation to buy, strong upside expectation"
+      }
+    ],
+    "overall_score": 0.6,
+    "signal": "bullish",
+    "main_themes": [
+      "Large preferential fundraise approved by shareholders",
+      "Improved earnings outlook and NIM upgrade",
+      "Fraud allegation and related share\u2011price dip",
+      "Analyst buy recommendation and market interest"
+    ],
+    "reasoning": "The bank posted a strong Q4 profit, upgraded its FY27 net\u2011interest\u2011margin outlook and secured shareholder approval for a \u20b97,500\u202fCr preferential issue, which are clearly positive for the stock. A fresh fraud case and the immediate price fall introduce downside risk, but the breadth of positive earnings and capital\u2011raising news outweighs the negative, yielding a mildly bullish net sentiment."
+  },
+  "sentiment_problems": [
+    "Headline not found in tool output (invented?): 'IDFC FIRST Bank\u2019s \u20b97,500 Cr Raise Gets Shareholder Nod'"
+  ]
+}

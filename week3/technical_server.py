@@ -64,7 +64,41 @@ def get_technical_snapshot(ticker: str) -> dict:
     log(f"[technical] {ticker}: {len(df)} days")
     return {"ticker": ticker, "as_of": str(df.index[-1].date()), **technical_snapshot(df)}
 
+@mcp.tool()
+def get_relative_strength(ticker: str) -> dict:
+    """Get the 3 month returns of the NIFTY 50 index and subtract it from an NSE stock's 3 month returns. Use tickers ending in .NS, e.g 'VBL.NS'"""
 
+    ticker = ticker.strip().upper()
+    if not ticker.endswith(".NS") and not ticker.endswith(".BO"):
+        ticker += ".NS"
+    try:
+        df_stock = fetch_prices(ticker, "3mo")
+        df_nifty = fetch_prices("^NSEI", "3mo")
+        if df_stock.empty or df_nifty.empty:
+            return {"error": f"No price data for {ticker}. Check the ticker spelling."}
+        log(f"[technical] {ticker}: {len(df_stock)} days")
+        
+        stock_close = df_stock["Close"]
+        nifty_close = df_nifty["Close"]
+        
+        stock_returns = ((stock_close.iloc[-1]/stock_close.iloc[0])-1)*100
+        nifty_returns = ((nifty_close.iloc[-1]/nifty_close.iloc[0])-1)*100
+        
+        relative = stock_returns- nifty_returns
+        
+        return{
+            "ticker": ticker,
+            "returns" : stock_returns,
+            "nifty returns": nifty_returns,
+            "relative strength": relative
+        }
+         
+    except Exception as e:
+        return {"error": f"Could not download prices for {ticker}: {e}"}
+    
+
+    
+    
 # TODO (Week 3, task 3): add ONE more tool here with @mcp.tool(), for example
 #   - get_relative_strength(ticker): stock's 3-month return minus NIFTY 50's ('^NSEI')
 #   - get_drawdown(ticker): how far the price is below its 1-year peak, in %

@@ -1,0 +1,34 @@
+{
+  "technical": {
+    "ticker": "VBL.NS",
+    "trend": "downtrend",
+    "momentum": "weak",
+    "signal": "bearish",
+    "key_numbers": [
+      "Last close 422.75 vs 50\u2011day SMA 423.99 (price below)",
+      "Last close 422.75 vs 200\u2011day SMA 450.94 (price below)",
+      "RSI(14) = 47.93 (neutral zone)",
+      "MACD = -1.039, MACD signal = -0.249 (MACD below signal)",
+      "Relative strength = -13.03% (under\u2011performed NIFTY over 3\u202fmonths)"
+    ],
+    "reasoning": "The price is below both the 50\u2011day and 200\u2011day moving averages, indicating a downtrend. MACD is under its signal line and volume is only 38% of the 20\u2011day average, showing weak negative momentum, while RSI remains neutral. Relative\u2011strength is -13% versus the NIFTY, confirming the stock lagged the benchmark."
+  },
+  "sentiment": {
+    "company": "Varun Beverages Ltd",
+    "scored_headlines": [
+      {
+        "title": "Varun Beverages Ltd Sees Significant Open Interest Surge Amid Mixed Technical Signals",
+        "score": 1,
+        "why": "Higher open interest indicates growing investor interest, a positive factor for the stock despite mixed technical outlook."
+      }
+    ],
+    "overall_score": 1.0,
+    "signal": "neutral",
+    "main_themes": [
+      "Open interest surge",
+      "Mixed technical signals"
+    ],
+    "reasoning": "Only one headline directly discusses Varun Beverages, noting a significant rise in open interest which is generally positive for the stock, though the article mentions mixed technical signals. Because fewer than three relevant headlines are available, the overall market signal must be treated as neutral."
+  },
+  "sentiment_problems": []
+}
